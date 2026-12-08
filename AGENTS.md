@@ -21,7 +21,7 @@
 ```bash
 # Backend
 cd backend
-cp .env.example .env          # rellenar DATABASE_URL y JWT_SECRET
+cp .env.example .env          # configurar DATABASE_URL, DIRECT_URL y JWT_SECRET
 npm install
 npx prisma migrate dev        # aplicar migraciones
 npm run seed                  # datos de prueba
@@ -75,5 +75,6 @@ npm test
 6. **Nunca sin preguntarme:** `prisma migrate reset`, borrar datos, `git push --force`, merge a `main` o desplegar.
 7. Antes de un cambio grande, dame un plan corto. Al terminar, dime qué cambió, cómo probarlo y qué queda pendiente.
 
-## Cosas a revisar
-- **Puertos del backend inconsistentes:** el README menciona tanto `:4000` como `:3000`. Revisa `PORT` en `backend/.env` y que `VITE_API_URL` en `frontend/.env` apunte al mismo puerto.
+## Configuración local
+- El backend usa `PORT=4000` y el frontend apunta a `http://localhost:4000/api` por defecto. Mantén ambos valores alineados si cambias el puerto.
+- Prisma requiere `DATABASE_URL` y `DIRECT_URL`; en desarrollo local pueden apuntar a la misma base de datos.

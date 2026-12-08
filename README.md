@@ -59,7 +59,7 @@ Huru/
 ```bash
 cd backend
 cp .env.example .env
-# Edita .env con tu cadena de conexión a PostgreSQL y un JWT_SECRET propio
+# Edita .env con tus conexiones a PostgreSQL y un JWT_SECRET propio
 
 npm install
 npx prisma migrate dev --name init   # crea las tablas en PostgreSQL
@@ -72,6 +72,7 @@ npm run dev                           # http://localhost:4000
 
 ```
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/huru?schema=public"
+DIRECT_URL="postgresql://postgres:postgres@localhost:5432/huru?schema=public"
 PORT=4000
 NODE_ENV=development
 JWT_SECRET="cambia_esta_clave_secreta"
@@ -91,7 +92,7 @@ CLIENT_URL="http://localhost:5173"
 ```bash
 cd frontend
 cp .env.example .env
-# VITE_API_URL=http://localhost:3000/api
+# VITE_API_URL=http://localhost:4000/api
 
 npm install
 npm run dev     # http://localhost:5173
@@ -99,11 +100,11 @@ npm run dev     # http://localhost:5173
 
 ## 3. Integración
 
-Con el backend corriendo en `:3000` y el frontend en `:5173` (configuración por defecto), la aplicación queda completamente integrada: el frontend consume la API REST mediante Axios (`frontend/src/services/api.ts`), adjuntando el token JWT en cada solicitud autenticada.
+Con el backend corriendo en `:4000` y el frontend en `:5173` (configuración por defecto), la aplicación queda completamente integrada: el frontend consume la API REST mediante Axios (`frontend/src/services/api.ts`), adjuntando el token JWT en cada solicitud autenticada.
 
 ## 4. Pruebas automatizadas (Selenium)
 
-Requiere que **backend y frontend estén corriendo** (`localhost:3000` y `localhost:5173`) y que la base de datos tenga los usuarios del seed.
+Requiere que **backend y frontend estén corriendo** (`localhost:4000` y `localhost:5173`) y que la base de datos tenga los usuarios del seed.
 
 ```bash
 cd selenium-tests
